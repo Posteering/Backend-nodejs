@@ -29,16 +29,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction): vo
   next();
 }
 
-
-
-
-/**
- * requireRole — gates a route to users who have at least one of the given roles.
- * Must be used after requireAuth.
- *
- * Usage:
- *   router.delete("/admin/user/:id", requireAuth, requireRole("admin"), handler);
- */
+ 
 export function requireRole(...roles: string[]) {
   return (req: Request, res: Response, next: NextFunction): void => {
     const userRoles = req.user?.roles ?? [];
@@ -56,3 +47,12 @@ export function requireRole(...roles: string[]) {
 }
 
 
+
+
+
+/**
+ * requireRole — gates a route to users who have at least one of the given roles.
+ * Must be used after requireAuth.
+ *
+ * Usage:
+ *   router.delete("/admin/user/:id", requireAuth, requireRole("admin"), handler); **/

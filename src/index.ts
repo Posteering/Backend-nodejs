@@ -18,10 +18,7 @@ import {dbConnect,auth}  from "./Connection";
 setGlobalOptions({ maxInstances: 10 });
 
 
-// ─── POST /auth/login ──────────────────────────────────────────────────────────
-// Replace the credential check with your real DB lookup + bcrypt comparison.
-
-
+// ─── POST /auth/login ────────────────────────────────────────────
 export const login = functions.https.onRequest(async (req, res) => {
   
     if (req.method !== "POST") {
@@ -55,7 +52,7 @@ export const login = functions.https.onRequest(async (req, res) => {
 
 
 
-
+// ─── POST /auth/refreah ────────────────────────────────────────────
 export const refresh = functions.https.onRequest(async (req, res) => {
 
     if (req.method !== "POST") {
@@ -86,6 +83,7 @@ export const refresh = functions.https.onRequest(async (req, res) => {
 
 
 
+// ─── POST /auth/logout ────────────────────────────────────────────
 export const logout = functions.https.onRequest(async (req, res) => {
 
   if (req.method !== "POST") {
@@ -105,23 +103,7 @@ export const logout = functions.https.onRequest(async (req, res) => {
 
 
 
-// ─── POST /auth/logout-all ─────────────────────────────────────────────────────
-// Revokes every refresh token for the authenticated user (e.g. after password change).
-// const loginOuts = functions.https.onRequest(async (req, res) => {
-//   const userId = req.user!.userId;
-//   const count = revokeAllUserTokens(userId);
-//   res.json({ message: `Revoked ${count} session(s).` });
-// });
-
-
-
-// ─── GET /auth/me ─────────────────────────────────────────────────────────────
-// const me = functions.https.onRequest(async (req, res) => {
-//   res.json({ user: req.user });
-// });
-
-
-
+// ─── POST /auth/registration ────────────────────────────────────────────
 export const registeruser = functions.https.onRequest(async (req, res) => {
   if (req.method !== "POST") {
      res.status(405).json({ error: "Method not allowed." });
@@ -145,3 +127,20 @@ export const registeruser = functions.https.onRequest(async (req, res) => {
   
 });
 
+
+
+
+// ─── POST /auth/logout-all ─────────────────────────────────────────────────────
+// Revokes every refresh token for the authenticated user (e.g. after password change).
+// const loginOuts = functions.https.onRequest(async (req, res) => {
+//   const userId = req.user!.userId;
+//   const count = revokeAllUserTokens(userId);
+//   res.json({ message: `Revoked ${count} session(s).` });
+// });
+
+
+
+// ─── GET /auth/me ─────────────────────────────────────────────────────────────
+// const me = functions.https.onRequest(async (req, res) => {
+//   res.json({ user: req.user });
+// });

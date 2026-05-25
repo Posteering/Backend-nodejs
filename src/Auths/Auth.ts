@@ -2,8 +2,6 @@ import jwt, { SignOptions, VerifyOptions, JwtPayload } from "jsonwebtoken";
 import crypto from "crypto";
 
 
-
-
 export interface TokenPayload extends JwtPayload {
   userId: string;
   email: string;
@@ -33,14 +31,8 @@ const ACCESS_TOKEN_EXPIRY = "30m";
 const REFRESH_TOKEN_EXPIRY = "7d";  
 const ACCESS_TOKEN_EXPIRY_SECONDS = 15 * 60;
 
-// ─── In-memory refresh token store (replace with Redis/DB in production) ──────
 
 const refreshTokenStore = new Set<string>();
-
-// ─── Token Generation ─────────────────────────────────────────────────────────
-
-
-
 
 
 export function signAccessToken(payload: Omit<TokenPayload, keyof JwtPayload>): string {
@@ -63,16 +55,14 @@ export function signRefreshToken(userId: string): string {
     jwtid: crypto.randomUUID(), // unique token ID — allows targeted revocation
   };
 
-
-
   const token = jwt.sign({ userId }, REFRESH_TOKEN_SECRET, options);
   refreshTokenStore.add(token); // persist in store
   return token;
 }
 
-/**
- * Issues a full auth token pair for a user.
- */
+
+
+
 export function issueTokens(userId: string,email: string,roles: string[] = ["user"]): AuthTokens {
   const accessToken = signAccessToken({ userId, email, roles });
   const refreshToken = signRefreshToken(userId);
@@ -103,8 +93,6 @@ export function verifyAccessToken(token: string): TokenVerificationResult {
 
 
 
-
-
 export function verifyRefreshToken(token: string): { valid: boolean; userId?: string; error?: string } {
   // Check the token is still in our store (not revoked)
   if (!refreshTokenStore.has(token)) {
@@ -126,8 +114,6 @@ export function verifyRefreshToken(token: string): { valid: boolean; userId?: st
     return { valid: false, error: (err as Error).message };
   }
 }
-
-// ─── Token Rotation ───────────────────────────────────────────────────────────
 
 
 export function rotateTokens(refreshToken: string,email: string,roles: string[] = ["user"]): AuthTokens | null {
@@ -181,15 +167,14 @@ export function revokeAllUserTokens(userId: string): number {
  *   const { valid, payload } = verifyAccessToken(token);
  */
 
-
-
 export function extractBearerToken(authHeader: string | undefined): string | null {
   if (!authHeader?.startsWith("Bearer ")) return null;
   const token = authHeader.slice(7).trim();
   return token.length > 0 ? token : null;
 }
 
-// ─── Quick-start Example ──────────────────────────────────────────────────────
+
+
 //
 //  // 1. Login — issue tokens
 //  const tokens = issueTokens("user-123", "alice@example.com", ["user", "admin"]);
