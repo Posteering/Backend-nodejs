@@ -1,1 +1,1 @@
-Visit repo to view endpoints.
+Visit src/index.js to view endpoints.
